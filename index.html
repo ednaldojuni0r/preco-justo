@@ -437,14 +437,14 @@
     <label>Preço do produto</label>
     <div class="input-row">
       <div class="unit-badge">R$</div>
-      <input type="number" id="preco" placeholder="0,00" inputmode="decimal" step="0.01" min="0" />
+      <input type="text" id="preco" placeholder="0,00" inputmode="decimal" />
     </div>
   </div>
 
   <div class="input-group">
     <label>Peso / Quantidade</label>
     <div class="input-row">
-      <input type="number" id="peso" placeholder="500" inputmode="decimal" step="1" min="0" />
+      <input type="text" id="peso" placeholder="500" inputmode="decimal" />
       <div class="unit-badge" id="unit-display">g</div>
     </div>
     <div class="unit-toggle">
@@ -515,8 +515,8 @@
   }
 
   function calcular() {
-    const precoVal = parseFloat(document.getElementById('preco').value);
-    const pesoVal  = parseFloat(document.getElementById('peso').value);
+    const precoVal = parseFloat(document.getElementById('preco').value.replace(',', '.'));
+    const pesoVal  = parseFloat(document.getElementById('peso').value.replace(',', '.'));
     const errEl    = document.getElementById('error-msg');
 
     if (!precoVal || !pesoVal || precoVal <= 0 || pesoVal <= 0) {
